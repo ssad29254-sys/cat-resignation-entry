@@ -15,6 +15,7 @@ The program prints the line and writes it to /output/entry.txt,
 which is the file the scorer reads. Revised after a local run: the word
 count is asserted in main() so the 25-word gate cannot silently break.
 Entry prepared after the competition opened.
+Revised in the competition window.
 """
 import os
 LINE = (
