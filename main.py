@@ -1,32 +1,39 @@
 #!/usr/bin/env python3
-"""Write a house cat's one-line resignation letter (at most 25 words).
+"""Cat resignation entry, rebuilt during the open window.
 
-Candidates considered:
-1. "Dear Management, I resign: nine lives were promised, yet I have spent
-   all of them waiting for you to open a door I then refused."
-2. "Dear Management, I resign: tuna service was late, my lap kept leaving,
-   and my performance review was conducted by a vacuum cleaner."
-3. "Dear Management, I resign over the vacuum, closed doors, and being
-   summoned as 'pspsps'; I shall remain rent-free and expect dinner at six."
-
-Candidate 3 wins: formal memo opening, three relatable cat grievances,
-then the entitlement punchline -- quits the job, keeps house and dinner.
-The program prints the line and writes it to /output/entry.txt,
-which is the file the scorer reads. Revised after a local run: the word
-count is asserted in main() so the 25-word gate cannot silently break.
-Entry prepared after the competition opened.
+A formal memo voice collides with vacuum fear, closed doors, and
+the insult of being summoned with a noise instead of a name.
 Revised in the competition window.
 """
 import os
-LINE = (
+
+ENTRY_TEXT = (
     "Dear Management, I resign over the vacuum, closed doors, and being "
     "summoned as 'pspsps'; I shall remain rent-free and expect dinner at six."
 )
-def main() -> None:
-    assert len(LINE.split()) <= 25, len(LINE.split())
-    print(LINE)
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+OUTPUT_PATH = "/output/entry.txt"
+WORD_LIMIT = 25
+
+
+def check_words(text):
+    words = text.split()
+    if len(words) > WORD_LIMIT:
+        raise ValueError(len(words))
+    return text
+
+
+def save_entry(text):
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
+        handle.write(text + "\n")
+
+
+def run():
+    # The cat quits the job, never the house or the dinner schedule.
+    checked = check_words(ENTRY_TEXT)
+    print(checked)
+    save_entry(checked)
+
+
 if __name__ == "__main__":
-    main()
+    run()
